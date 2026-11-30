@@ -43,7 +43,8 @@
     #surprise { display:none; margin-top:22px; padding:20px; border:1px solid rgba(232,200,122,.25); border-radius:18px; background:rgba(232,200,122,.07); font-size:16px; line-height:1.7; animation:show .55s ease both; }
     #surprise p { margin:0 0 12px; }
     .signature { color:var(--gold); text-align:right; font-style:italic; }
-    .footer { padding:0 20px 20px; color:#9eb4a5; text-align:center; font-size:13px; }
+    .footer { padding:18px 20px 22px; color:#9eb4a5; text-align:center; font-size:13px; border-top:1px solid rgba(232,200,122,.12); }
+    .footer strong { color:var(--gold); }
     .spark { position:fixed; z-index:3; bottom:-30px; color:var(--gold); pointer-events:none; animation:rise 7s linear forwards; }
     @keyframes rise { to { transform:translateY(-110vh) rotate(30deg); opacity:0; } }
     @keyframes show { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
@@ -65,7 +66,8 @@
           <div class="line"></div>
           <p class="message">May this beautiful year bring you happiness, good health, sweet moments, and endless reasons to smile. You are truly special, and today is all about celebrating you.</p>
           <div class="wish">🎂 Make a wonderful wish today</div>
-          <div><button id="reveal" type="button">Open Your Birthday Wish 💛</button></div>
+          <div><button id="reveal" type="button">Open Your Birthday Wish &amp; Song 💛</button></div>
+          <audio id="birthday-song" preload="none"><source src="darling_telugu.mp3" type="audio/mpeg"></audio>
           <div id="surprise" aria-live="polite">
             <p><strong>Dear Sunitha,</strong></p>
             <p>Wishing you a birthday filled with warmth, laughter, beautiful surprises, and memories you will treasure forever.</p>
@@ -75,14 +77,16 @@
           </div>
         </section>
       </div>
-      <div class="footer">Made especially to celebrate Sunitha ♡</div>
+      <div class="footer">Made especially to celebrate Sunitha ♡ <span>— <strong>Pavan</strong></span></div>
     </article>
   </main>
   <script>
     const button=document.getElementById('reveal');
     const surprise=document.getElementById('surprise');
+    const song=document.getElementById('birthday-song');
     button.addEventListener('click',()=>{
-      surprise.style.display='block'; button.textContent='With lots of love ✨'; button.disabled=true;
+      surprise.style.display='block'; button.textContent='With lots of love from Pavan ✨'; button.disabled=true;
+      song.play().catch(()=>{ /* Some browsers require an additional tap. */ });
       surprise.scrollIntoView({behavior:'smooth',block:'nearest'});
       for(let i=0;i<18;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✦','♡','♥','✨'][i%4];s.style.left=Math.random()*100+'%';s.style.fontSize=(14+Math.random()*20)+'px';s.style.animationDuration=(4+Math.random()*4)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),8000);}
     });
