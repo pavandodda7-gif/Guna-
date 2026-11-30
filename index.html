@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12372a">
+  <title>Happy Birthday, Sunitha</title>
+  <style>
+    :root { --green:#12372a; --gold:#e8c87a; --cream:#fffaf0; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:var(--cream);
+      font-family:Georgia,"Times New Roman",serif;
+      background:
+        radial-gradient(circle at 15% 20%,rgba(232,200,122,.15),transparent 26rem),
+        radial-gradient(circle at 85% 80%,rgba(157,183,154,.18),transparent 30rem),
+        #12372a;
+      overflow-x:hidden;
+    }
+    main { min-height:100vh; display:grid; place-items:center; padding:24px 14px; }
+    .card {
+      width:min(980px,100%); overflow:hidden; border:1px solid rgba(232,200,122,.38);
+      border-radius:28px; background:rgba(19,55,43,.82);
+      box-shadow:0 28px 90px rgba(0,0,0,.38); backdrop-filter:blur(14px);
+    }
+    .top {
+      padding:17px 20px; text-align:center; color:var(--gold);
+      border-bottom:1px solid rgba(232,200,122,.22);
+      font:700 11px Arial,sans-serif; letter-spacing:.25em; text-transform:uppercase;
+    }
+    .layout { display:grid; grid-template-columns:minmax(260px,.9fr) minmax(300px,1.1fr); align-items:center; gap:clamp(28px,6vw,70px); padding:clamp(28px,6vw,64px); }
+    .portrait { position:relative; padding:10px; border:1px solid rgba(232,200,122,.5); border-radius:22px; background:linear-gradient(145deg,#f5dfaa,#9daf9b); transform:rotate(-2deg); box-shadow:0 24px 55px rgba(0,0,0,.3); }
+    .portrait img { display:block; width:100%; max-height:520px; border-radius:14px; object-fit:contain; background:#fdfaf2; }
+    .ribbon { position:absolute; right:-14px; bottom:22px; padding:10px 15px; border-radius:999px; color:#17382c; background:#f7eccb; font:700 13px Arial,sans-serif; transform:rotate(3deg); }
+    .copy { text-align:left; }
+    .eyebrow { color:var(--gold); font:700 12px Arial,sans-serif; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { margin:12px 0 18px; font-size:clamp(48px,7vw,78px); line-height:.95; letter-spacing:-.04em; }
+    h1 span { display:block; margin-top:8px; color:var(--gold); font-style:italic; }
+    .line { width:70px; height:1px; margin:23px 0; background:var(--gold); }
+    .message { max-width:480px; color:#dde8de; font-size:clamp(18px,2.5vw,21px); line-height:1.75; }
+    .wish { display:inline-block; margin:22px 0; padding:10px 15px; border:1px solid rgba(232,200,122,.25); border-radius:999px; color:#f2dfad; background:rgba(232,200,122,.08); font:700 13px Arial,sans-serif; }
+    button { min-height:52px; padding:0 23px; border:0; border-radius:999px; color:#17382c; background:linear-gradient(120deg,#f5dfa6,#d8b75f); box-shadow:0 12px 30px rgba(232,200,122,.18); font:700 14px Arial,sans-serif; cursor:pointer; }
+    #surprise { display:none; margin-top:22px; padding:20px; border:1px solid rgba(232,200,122,.25); border-radius:18px; background:rgba(232,200,122,.07); font-size:16px; line-height:1.7; animation:show .55s ease both; }
+    #surprise p { margin:0 0 12px; }
+    .signature { color:var(--gold); text-align:right; font-style:italic; }
+    .footer { padding:0 20px 20px; color:#9eb4a5; text-align:center; font-size:13px; }
+    .spark { position:fixed; z-index:3; bottom:-30px; color:var(--gold); pointer-events:none; animation:rise 7s linear forwards; }
+    @keyframes rise { to { transform:translateY(-110vh) rotate(30deg); opacity:0; } }
+    @keyframes show { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+    @media(max-width:720px){ main{padding:12px}.layout{grid-template-columns:1fr; gap:32px;padding:28px 22px}.portrait{width:min(350px,88%);margin:auto}.copy{text-align:center}.line{margin-inline:auto}.message{margin-inline:auto}.ribbon{right:-10px}.top{letter-spacing:.15em}}
+  </style>
+</head>
+<body>
+  <main>
+    <article class="card">
+      <div class="top">A Special Birthday Celebration</div>
+      <div class="layout">
+        <div class="portrait">
+          <img src="3b406a97-5080-4591-8b67-1372004b284b.jpeg" alt="Sunitha">
+          <div class="ribbon">For a wonderful soul ✨</div>
+        </div>
+        <section class="copy">
+          <div class="eyebrow">Today is all about you</div>
+          <h1>Happy<br>Birthday,<span>Sunitha!</span></h1>
+          <div class="line"></div>
+          <p class="message">May this beautiful year bring you happiness, good health, sweet moments, and endless reasons to smile. You are truly special, and today is all about celebrating you.</p>
+          <div class="wish">🎂 Make a wonderful wish today</div>
+          <div><button id="reveal" type="button">Open Your Birthday Wish 💛</button></div>
+          <div id="surprise" aria-live="polite">
+            <p><strong>Dear Sunitha,</strong></p>
+            <p>Wishing you a birthday filled with warmth, laughter, beautiful surprises, and memories you will treasure forever.</p>
+            <p>May every dream find its way to you and may the coming year be kinder and brighter than ever.</p>
+            <p>Have an amazing birthday — you deserve all the happiness in the world! ✨</p>
+            <p class="signature">With warm wishes</p>
+          </div>
+        </section>
+      </div>
+      <div class="footer">Made especially to celebrate Sunitha ♡</div>
+    </article>
+  </main>
+  <script>
+    const button=document.getElementById('reveal');
+    const surprise=document.getElementById('surprise');
+    button.addEventListener('click',()=>{
+      surprise.style.display='block'; button.textContent='With lots of love ✨'; button.disabled=true;
+      surprise.scrollIntoView({behavior:'smooth',block:'nearest'});
+      for(let i=0;i<18;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✦','♡','♥','✨'][i%4];s.style.left=Math.random()*100+'%';s.style.fontSize=(14+Math.random()*20)+'px';s.style.animationDuration=(4+Math.random()*4)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),8000);}
+    });
+  </script>
+</body>
+</html>
